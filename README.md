@@ -28,12 +28,38 @@ $delulu garden
 $delulu custom: zero runtime dependencies
 ```
 
-Or explicitly ask to run several spells in **independent isolated worktree branches** (`delulu/halve`, `delulu/invariants`, etc.) — no wave scheduler, no ranking committee, no auto-merge. Review each branch's verification artifacts and merge, cherry-pick, or `git branch -D`.
+## Sister skill: `delulu-ux`
+
+Behavior-preserving UX/UI interaction craft verified in a real browser ([delulu-ux/SKILL.md](delulu-ux/SKILL.md)):
+
+| Spell | Goal |
+| --- | --- |
+| `instant` | Make actions feel `<16 ms` instantaneous (`perceived latency`, `optimistic UI`, `graceful degradation`) with airtight rollback. |
+| `tactile` | Make inputs physically forgiving and crisp (`coyote time`, input buffering, `hitstop`/`impact frame`, reduced-motion). |
+| `clarity` | Cut 80% of first-screen clutter (`progressive disclosure`, `information scent`) with 100% capability reachability. |
+| `ui-fuzz` | Bombadil-style chaos fuzzer in a real browser until every glitch, overflow, or deadlocked state breaks or passes. |
+| `custom` | Run any ad hoc absurd UX/UI craft constraint under the same contract. |
+
+```text
+$delulu-ux instant
+$delulu-ux tactile
+$delulu-ux clarity
+$delulu-ux ui-fuzz
+```
+
+Or explicitly ask to run several spells in **independent isolated worktree branches** (`delulu/halve`, `delulu-ux/clarity`, etc.) — no wave scheduler, no ranking committee, no auto-merge. Review each branch's verification artifacts and merge, cherry-pick, or `git branch -D`.
 
 ## Source & install
 
-The entire skill lives in [delulu/SKILL.md](delulu/SKILL.md). To install or update it for Codex:
+The repo houses two tiny, zero-script sister skills:
+
+- **[delulu/SKILL.md](delulu/SKILL.md)** — universal behavior-preserving code craft (`halve`, `100x`, `bug-props`, `invariants`, `states`, `garden`, `custom`).
+- **[delulu-ux/SKILL.md](delulu-ux/SKILL.md)** — behavior-preserving UX/UI interaction craft with real browser verification (`instant`, `tactile`, `clarity`, `ui-fuzz`, `custom`).
+
+To install or update both for Codex:
 
 ```sh
-rm -rf ~/.codex/skills/delulu && cp -R delulu ~/.codex/skills/delulu
+rm -rf ~/.codex/skills/delulu ~/.codex/skills/delulu-ux
+cp -R delulu ~/.codex/skills/delulu
+cp -R delulu-ux ~/.codex/skills/delulu-ux
 ```
