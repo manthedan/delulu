@@ -1,31 +1,39 @@
 # Delulu
 
-Delulu is an agent skill for finding ambitious improvements, testing the strongest ideas and delivering changes that a project owner can try locally.
+A tiny, zero-script spellbook for running unreasonable, behavior-preserving engineering spells on a disposable Git branch — and verifying the results ruthlessly.
 
-## Try v5 on another project
+**Swing for the impossible in code. Be mercilessly honest in verification.**
 
-Open the target project in a fresh agent session. Attach the handoff ZIP and ask the agent to unpack it and follow [the handoff](delulu-v5-handoff.md). The full trial calls for 20 specialists in bounded waves and allows local changes. Review the handoff before starting it.
+## The spells
 
-To build the handoff from this checkout, run
+| Spell | Goal |
+| --- | --- |
+| `halve` | Delete half the codebase without breaking anything (no golfing, no dep smuggling). |
+| `100x` | Make the real end-to-end workload 100× faster at equal output. |
+| `bug-props` | Mine `git log` and turn every past bug family into a non-vacuous property test. |
+| `invariants` | Find unwritten laws (liveness, deadlock freedom, linearizability, math/data) — prove or break them. |
+| `states` | Expose every implicit state machine into explicit tagged states elevating UX, DX, and AX. |
+| `garden` | Replace unstructured agent prose, excuse comments, and recurring traps with types, lints, and tests. |
+| `custom` | Run any ad hoc absurd engineering constraint under the same contract. |
 
-```sh
-mkdir -p dist
-git archive --format=zip --output=dist/delulu-v5-handoff.zip HEAD delulu delulu-v5-handoff.md
+## Usage
+
+Invoke one spell at a time on a disposable branch:
+
+```text
+$delulu halve
+$delulu 100x
+$delulu states
+$delulu garden
+$delulu custom: zero runtime dependencies
 ```
 
-This packages the last commit. The local copies in `dist/` are snapshots.
+Or explicitly ask to run several spells in **independent isolated worktree branches** (`delulu/halve`, `delulu/invariants`, etc.) — no wave scheduler, no ranking committee, no auto-merge. Review each branch's verification artifacts and merge, cherry-pick, or `git branch -D`.
 
-## Work on Delulu
+## Source & install
 
-Start with [the skill](delulu/SKILL.md). The source lives in `delulu/`. Edits here leave the installed Codex skill unchanged.
-
-Run **Test Delulu** in T3 or use the commands below with Python 3.9+, SQLite and Git.
+The entire skill lives in [delulu/SKILL.md](delulu/SKILL.md). To install or update it for Codex:
 
 ```sh
-python3 -B test_scheduler.py
-python3 -B test_v5.py
-python3 -B smoke.py
-python3 -B regression.py
+rm -rf ~/.codex/skills/delulu && cp -R delulu ~/.codex/skills/delulu
 ```
-
-The two v4 ZIPs are test fixtures. [Field notes](FIELD.md) cover the optional Katamari replay and what remains to be validated.
