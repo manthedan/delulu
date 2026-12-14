@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delulu"
+  short_description: "Chase a moonshot and test the riskiest assumption"
+  default_prompt: "Use $delulu to find the most ambitious credible improvement here and the cheapest way to prove it works."
