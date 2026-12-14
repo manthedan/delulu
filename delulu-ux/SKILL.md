@@ -1,6 +1,6 @@
 ---
 name: delulu-ux
-description: Run an unreasonable, behavior-preserving UX/UI interaction-craft spell on a disposable branch — make actions feel instantaneous with airtight rollback, make inputs physically forgiving and tactile, cut 80% of first-screen cognitive clutter without losing capabilities, or fuzz the live UI in a real browser until every glitch breaks. Keeps product scope intact; no unasked new features or product pivots.
+description: Run an unreasonable, behavior-preserving UX/UI interaction-craft spell on a disposable branch — make actions feel instantaneous with airtight rollback, make inputs physically forgiving and tactile, strip dead noise and unblock the primary workspace with crystal-clear information scent (without hiding frequent 1-click actions), or fuzz the live UI in a real browser until every glitch breaks. Keeps product scope intact; no unasked new features or product pivots.
 ---
 
 # Delulu UX
@@ -31,10 +31,11 @@ Default is **one spell**. Match the user's prompt below; if ambiguous, ask which
 - **Anti-cheating:** Never add animation delay that slows expert repeat actions. Honor `prefers-reduced-motion` strictly (remove shake/bobbing/heavy motion while preserving unmistakable state feedback). Gate headless software-WebGL timing checks on `rAF`/sim-clock deltas rather than brittle sleeps, and keep `src/` additions surgical and co-located.
 - **Artifact:** Feel-mechanic ledger (mechanic, exact tuning constants, file/line, reduced-motion behavior) + rapid-input, mid-animation cancel, edge-jitter, and reduced-motion verification receipts (unit + real browser where applicable).
 
-### `clarity` — Cut 80% of first-screen cognitive clutter while keeping 100% of capabilities 1–2 clicks away
-- Apply **`progressive disclosure`** and **`information scent`** (every label, control, and affordance tells a newcomer what clicking it does *before* they click it). Tighten visual hierarchy, spacing, empty/loading/error/recovery states, and consistent naming across the UI.
-- **Anti-cheating:** **Zero deleted capabilities and zero invented features.** Report both open-surface and strictly above-the-fold visible first-screen control counts before vs. after, prove every existing capability remains reachable in `<=2` interactions, check `0` horizontal overflow at desktop and mobile (including open drawers/popovers), and keep diffs disciplined.
-- **Artifact:** Visually inspected before/after desktop (`1360×900`) & mobile (`390×844`) screenshots + visible-control count delta (open-surface & above-fold) + capability-reachability checklist (`100%` preserved) + `0` overflow / `0` console error proof.
+### `clarity` — Zero dead noise, unobstructed primary workspace, and unmistakable information scent
+- Unblock the primary canvas/board/content first (eliminate blocking scrims, overlapping toolbars, and startup forms that push the workspace off-screen), strip genuine noise/duplication (repeated alerts, dangling placeholders, competing primary CTAs, premature inputs), and apply **`information scent`** (every label, unit, and icon tells a newcomer what it does *before* clicking).
+- Apply **`progressive disclosure`** strictly to secondary/advanced complexity — or on narrow viewports where collapsing setup actually brings the primary workspace on-screen.
+- **Anti-cheating (no Goodhart's Law minimalism):** **Never hide high-frequency 1-click primary actions (mode tabs, navigation, core presets/selectors) into dropdowns when space is already free — trading direct manipulation for empty whitespace is a regression, not clarity.** Zero deleted capabilities, zero invented features, `0` horizontal overflow (closed and open drawers/popovers), and disciplined diffs.
+- **Artifact:** Visually inspected before/after desktop (`1360×900`) & mobile (`390×844`) screenshots + workspace-vs-clicks trade-off table (justifying every moved control by the primary space or noise removal it bought, proving frequent actions stayed 1-click) + capability-reachability checklist (`100%` preserved) + `0` overflow / `0` console error proof.
 
 ### `ui-fuzz` — Attack the live UI like a chaotic user until every glitch state breaks or passes
 - Build a Bombadil-style **property-based UI fuzzer** running in a real headless browser: seeded sequences of rapid double-clicks, mid-flight route/tab/mode switches, offline/500/worker faults mid-submit, `320px` narrow & wide resizes mid-interaction, keyboard-only `Tab`/`Enter`/`Escape`, and `localStorage` quota/denial.
@@ -47,7 +48,7 @@ Default is **one spell**. Match the user's prompt below; if ambiguous, ask which
 
 ## Handoff format
 
-Lead with the **bottom-line receipt** (e.g., `input-to-feedback 240 ms → 8 ms + 3/3 fault rollbacks proven`, `first-screen controls 19 → 5 with 100% capability reachability`, `5 live UI chaos bugs found & fixed across 400 browser actions`), then:
+Lead with the **bottom-line receipt** (e.g., `input-to-feedback 240 ms → 8 ms + 3/3 fault rollbacks proven`, `blocking scrim removed + 0 noise collisions while keeping all primary actions 1-click`, `5 live UI chaos bugs found & fixed across 400 browser actions`), then:
 1. Branch name and commit list.
 2. **Verification artifacts** (tables, timings, screenshot paths, capability checklist, or shrunk browser reproducers).
 3. **Where the real wall was** — what remained irreducible after pushing in code.

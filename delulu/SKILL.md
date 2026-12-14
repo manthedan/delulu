@@ -29,7 +29,7 @@ Default is **one spell**. Match the user's prompt to a spell below; if ambiguous
   3. **Collapse duplicate paths and adapters** by co-optimizing multi-consumer helpers with their callers.
   4. **Cut redundant defensive plumbing** where types or callers already guarantee the invariant; enforce invariants cleanly at real boundaries with plain assertions.
   5. **Flatten deep nesting** by merging and inverting conditionals; delete source shims that only exist to appease tests.
-- **Anti-cheating:** Reduce length *without golfing* — no one-lining loops/conditionals, no cramping readability, no deleting features or tests, no hiding complexity in newly added dependencies. Pair LOC with **non-blank character count and avg/max line length** so genuine deletion is visibly separated from line-packing. Separate executable code from irreducible literal prose/SQL/UI copy when explaining the wall.
+- **Anti-cheating:** Reduce length *without golfing* — no one-lining loops/conditionals, no cramping readability, no deleting features, tests, or public CLI/script entrypoints (keep thin wrappers if consolidating), and no hiding complexity in newly added dependencies. Pair LOC with **non-blank character count and avg/max line length** so genuine deletion is visibly separated from line-packing. Separate executable code from irreducible literal prose/SQL/UI copy when explaining the wall.
 - **Artifact:** Per-module `src/` table (before/after LOC, delta, %, plus total non-blank chars & avg/max line length) + test/typecheck/build/golden-parity results + what remained irreducible and why.
 
 ### `100x` — Make the real workload 100× faster at equal output
@@ -46,10 +46,10 @@ Default is **one spell**. Match the user's prompt to a spell below; if ambiguous
 - **Artifact:** History-coverage table (commits scanned, bugfix candidates, families generalized, remaining unclassified clusters) + failing-before / passing-after commands.
 
 ### `invariants` — Find all implicit invariants; formally prove them or break them
-- Hunt unwritten laws across concurrency/async lifecycles (**liveness**, **deadlock freedom**, **linearizability**), resource budgets, math/geometry, parsers/serializers (round-trips), and persistence.
-- Build an **exhaustive state-space explorer, bounded model checker, or shrinking fuzzer** against the *real* implementation (or TLA+/Lean for core protocols/algorithms when appropriate). Keep default test-suite runtime snappy (bound default trials or gate exhaustive sweeps behind an env var/script).
+- Hunt unwritten laws across **all source languages and subsystems** in the repo (not just the primary runtime): concurrency/async lifecycles (**liveness**, **deadlock freedom**, **linearizability**), resource budgets, math/geometry, parsers/serializers (round-trips), and persistence.
+- Build an **exhaustive state-space explorer, bounded model checker, or shrinking fuzzer** against the *real* implementation (avoid re-implementing production transitions in the harness, or use TLA+/Lean for core protocols/algorithms). Keep default test-suite runtime snappy (bound default trials or gate exhaustive sweeps behind an env var/script).
 - Shrink every broken invariant to the shortest failing sequence, replay it on real code, and fix the root cause (preferring representations that make the bad state unrepresentable).
-- **Anti-cheating:** State model assumptions, bounded scope, and mock boundaries explicitly. Reject **vacuously true** checks (prove invariants fail when the guard is ephemerally removed).
+- **Anti-cheating:** State model assumptions, bounded scope, and mock boundaries explicitly. Check terminal-state monotonicity alongside reachability (`AG EF`), never wrap invariant assertions inside broad `try/catch` blocks, and reject **vacuously true** checks (prove invariants fail when each guard is ephemerally removed).
 - **Artifact:** Invariant ledger (law, assumptions/scope, states/transitions checked, shortest shrunk counterexample command, fix status).
 
 ### `states` — Expose every implicit state machine to elevate UX, DX, and AX without breaking anything

@@ -36,7 +36,7 @@ Behavior-preserving UX/UI interaction craft verified in a real browser ([delulu-
 | --- | --- |
 | `instant` | Make actions feel `<16 ms` instantaneous (`perceived latency`, `optimistic UI`, `graceful degradation`) with airtight rollback. |
 | `tactile` | Make inputs physically forgiving and crisp (`coyote time`, input buffering, `hitstop`/`impact frame`, reduced-motion). |
-| `clarity` | Cut 80% of first-screen clutter (`progressive disclosure`, `information scent`) with 100% capability reachability. |
+| `clarity` | Unblock the primary workspace and strip dead noise (`progressive disclosure`, `information scent`) without hiding 1-click primary actions. |
 | `ui-fuzz` | Bombadil-style chaos fuzzer in a real browser until every glitch, overflow, or deadlocked state breaks or passes. |
 | `custom` | Run any ad hoc absurd UX/UI craft constraint under the same contract. |
 
