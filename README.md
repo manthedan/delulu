@@ -56,10 +56,12 @@ The repo houses two tiny, zero-script sister skills:
 - **[delulu/SKILL.md](delulu/SKILL.md)** — universal behavior-preserving code craft (`halve`, `100x`, `bug-props`, `invariants`, `states`, `garden`, `custom`).
 - **[delulu-ux/SKILL.md](delulu-ux/SKILL.md)** — behavior-preserving UX/UI interaction craft with real browser verification (`instant`, `tactile`, `clarity`, `ui-fuzz`, `custom`).
 
-To install or update both for Codex:
+To install or update both for Codex and Claude Code (symlinking keeps edits live):
 
 ```sh
-rm -rf ~/.codex/skills/delulu ~/.codex/skills/delulu-ux
-cp -R delulu ~/.codex/skills/delulu
-cp -R delulu-ux ~/.codex/skills/delulu-ux
+for dir in ~/.codex/skills ~/.claude/skills; do
+  mkdir -p "$dir"
+  ln -sfn "$PWD/delulu" "$dir/delulu"
+  ln -sfn "$PWD/delulu-ux" "$dir/delulu-ux"
+done
 ```
