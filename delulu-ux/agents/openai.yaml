@@ -1,4 +1,4 @@
 interface:
   display_name: "Delulu UX"
-  short_description: "Run unreasonable, behavior-preserving UX/UI craft spells with real browser verification"
-  default_prompt: "Use $delulu-ux to run an unreasonable interaction-craft spell (instant, tactile, clarity, ui-fuzz, or custom) on a disposable branch with real browser verification artifacts."
+  short_description: "Delusional prompting for UI/UX craft, verified in a browser"
+  default_prompt: "Use $delulu-ux to run an unreasonable, behavior-preserving UX/UI prompt (instant, tactile, clarity, ui-fuzz, or custom) on a disposable branch and verify in a real browser."

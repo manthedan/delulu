@@ -1,4 +1,4 @@
 interface:
   display_name: "Delulu"
-  short_description: "Run unreasonable, behavior-preserving engineering spells on a disposable branch"
-  default_prompt: "Use $delulu to run an unreasonable engineering spell (halve, 100x, bug-props, invariants, states, garden, or custom) on a disposable branch with hard verification receipts."
+  short_description: "Delusional prompting saved as a Skill"
+  default_prompt: "Use $delulu to run an unreasonable, behavior-preserving engineering prompt (halve, 100x, bug-props, invariants, states, garden, or custom) on a disposable branch and verify the result."
